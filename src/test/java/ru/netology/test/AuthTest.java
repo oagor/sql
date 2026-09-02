@@ -1,7 +1,6 @@
 package ru.netology.test;
 
-import com.codeborne.selenide.Condition;
-import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import ru.netology.data.DataHelper;
 import ru.netology.data.SQLHelper;
@@ -9,13 +8,11 @@ import ru.netology.page.DashboardPage;
 import ru.netology.page.LoginPage;
 import ru.netology.page.VerificationPage;
 
-import static com.codeborne.selenide.Selenide.closeWebDriver;
-
 public class AuthTest {
 
-    @AfterEach
-    void tearDownEach() {
-        closeWebDriver();
+    @AfterAll
+    static void cleanUp() {
+        SQLHelper.cleanDatabase();
     }
 
     @Test
@@ -34,16 +31,15 @@ public class AuthTest {
     @Test
     void shouldBlockLoginAfterThreeInvalidPasswordAttempts() {
         DataHelper.UserData validUser = DataHelper.getValidUser();
-        DataHelper.UserData invalidUser = DataHelper.getUserWithInvalidPassword();
 
         LoginPage loginPage = new LoginPage();
 
-        loginPage.invalidLogin(invalidUser.getLogin(), invalidUser.getPassword() + "1");
-        loginPage.invalidLogin(invalidUser.getLogin(), invalidUser.getPassword() + "2");
-        loginPage.invalidLogin(invalidUser.getLogin(), invalidUser.getPassword() + "3");
+        loginPage.invalidLogin(validUser.getLogin(), DataHelper.generateInvalidPassword());
+        loginPage.invalidLogin(validUser.getLogin(), DataHelper.generateInvalidPassword());
+        loginPage.invalidLogin(validUser.getLogin(), DataHelper.generateInvalidPassword());
 
         loginPage.validLogin(validUser.getLogin(), validUser.getPassword());
 
-        loginPage.getErrorNotification().shouldHave(Condition.text("заблокирован"));
+        loginPage.checkBlockedErrorVisible();
     }
 }

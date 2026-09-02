@@ -9,14 +9,17 @@ public class VerificationPage {
     private final SelenideElement codeField = $("[data-test-id='code'] input");
     private final SelenideElement verifyButton = $("[data-test-id='action-verify']");
 
-    public DashboardPage validVerify(String code) {
+    private void fillVerificationForm(String code) {
         codeField.setValue(code);
         verifyButton.click();
+    }
+
+    public DashboardPage validVerify(String code) {
+        fillVerificationForm(code);
         return new DashboardPage();
     }
 
     public void invalidVerify(String code) {
-        codeField.setValue(code);
-        verifyButton.click();
+        fillVerificationForm(code);
     }
 }

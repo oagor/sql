@@ -1,5 +1,7 @@
 package ru.netology.data;
 
+import lombok.Value;
+
 public class DataHelper {
 
     private DataHelper() {
@@ -9,25 +11,13 @@ public class DataHelper {
         return new UserData("vasya", "qwerty123");
     }
 
-    public static UserData getUserWithInvalidPassword() {
-        return new UserData("vasya", "wrongpass");
+    public static String generateInvalidPassword() {
+        return "wrong" + System.currentTimeMillis();
     }
 
+    @Value
     public static class UserData {
-        private final String login;
-        private final String password;
-
-        public UserData(String login, String password) {
-            this.login = login;
-            this.password = password;
-        }
-
-        public String getLogin() {
-            return login;
-        }
-
-        public String getPassword() {
-            return password;
-        }
+        String login;
+        String password;
     }
 }

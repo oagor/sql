@@ -31,4 +31,16 @@ public class SQLHelper {
             throw new RuntimeException(e);
         }
     }
+
+    public static void cleanDatabase() {
+        QueryRunner runner = new QueryRunner();
+        try (Connection conn = getConnection()) {
+            runner.update(conn, "DELETE FROM card_transactions");
+            runner.update(conn, "DELETE FROM auth_codes");
+            runner.update(conn, "DELETE FROM cards");
+            runner.update(conn, "DELETE FROM users");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

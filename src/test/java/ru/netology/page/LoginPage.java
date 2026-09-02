@@ -1,5 +1,6 @@
 package ru.netology.page;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Selenide.$;
@@ -16,20 +17,22 @@ public class LoginPage {
         open("http://localhost:9999");
     }
 
-    public VerificationPage validLogin(String login, String password) {
+    private void fillLoginForm(String login, String password) {
         loginField.setValue(login);
         passwordField.setValue(password);
         continueButton.click();
+    }
+
+    public VerificationPage validLogin(String login, String password) {
+        fillLoginForm(login, password);
         return new VerificationPage();
     }
 
     public void invalidLogin(String login, String password) {
-        loginField.setValue(login);
-        passwordField.setValue(password);
-        continueButton.click();
+        fillLoginForm(login, password);
     }
 
-    public SelenideElement getErrorNotification() {
-        return errorNotification;
+    public void checkBlockedErrorVisible() {
+        errorNotification.shouldHave(Condition.text("заблокирован"));
     }
 }
